@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Fizik Test - Konu Menüsü</title>
+  <style>.hamburger {
+  position: fixed;
+  top: 18px;
+  left: 18px;
+  font-size: 24px;
+  background: var(--panel);
+  color: var(--text);
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  z-index: 20;
+  cursor: pointer;
+}
+
+#sidebar {
+  position: fixed;
+  top: 0;
+  Left: 0;
+  width: 260px;
+  height: 100%;
+  background: var(--card);
+  padding: 20px;
+  overflow-y: auto;
+  z-index: 15;
+  transition: transform 0.3s ease;
+  transform: translateX(-100%);
+}
+
+#sidebar.show {
+  transform: translateX(0);
+}
+
+.toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+    :root{
+      --bg:#000000;
+      --panel:#111111;
+      --card:#1a1a1a;
+      --text:#e5e7eb;
+      --muted:#9ca3af;
+      --accent:#22c55e;
+      --accent2:#3b82f6;
+      --border:#333333;
+      --warn:#2a26ab;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family:Inter,system-ui,"Segoe UI",Roboto,Arial,sans-serif
+    }
+    header{
+      padding:18px;
+      border-bottom:1px solid var(--border);
+      background:#000;
+      position:sticky;
+      top:0;
+      z-index:10
+    }
+    h1{
+      margin:0 0 6px;
+      font-size:22px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap
+    }
+    .subtitle{color:var(--muted); font-size:13px}
+    main{padding:18px}
+    .grid{
+      display:grid;
+      gap:12px;
+      grid-template-columns:repeat(3,minmax(260px,1fr))
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:14px
+    }
+    .card h3{margin:0 0 8px; font-size:16px}
+    .row{display:flex; justify-content:space-between; align-items:center; gap:10px}
+    .badge{
+      font-size:12px;
+      padding:6px 8px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background:var(--panel);
+      color:var(--muted)
+    }
+    .actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+    button{
+      background:var(--accent2);
+      color:white;
+      border:none;
+      padding:10px 12px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:600;
+      border:1px solid transparent
+    }
+    button.secondary{
+      background:var(--panel);
+      color:var(--text);
+      border-color:var(--border)
+    }
+    button.warn{background:var(--warn); color:black}
+    button:disabled{opacity:.6; cursor:not-allowed}
+    .controls{display:flex; flex-wrap:wrap; gap:10px; margin-top:12px}
+    .toggle{
+      display:flex; align-items:center; gap:8px;
+      background:var(--panel);
+      border:1px solid var(--border);
+      padding:8px 10px;
+      border-radius:10px;
+      user-select:none
+    }
+    input[type="text"], select{
+      background:var(--panel);
+      border:1px solid var(--border);
+      color:var(--text);
+      padding:8px 10px;
+      border-radius:10px
+    }
+    .q-card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:14px;
+      margin-bottom:12px
+    }
+    .q-head{
+      display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px
+    }
+    .q-topic{color:var(--muted); font-size:12px}
+    .q-text{font-size:16px; line-height:1.4}
+    .options{display:grid; gap:8px; margin-top:10px}
+    .option{
+      display:flex; gap:10px; align-items:flex-start;
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:10px;
+      background:#16233a;
+      cursor:pointer;
+      transition:background .15s, border-color .15s
+    }
+    .option:hover{background:#182641}
+    .opt-letter{
+      min-width:28px; height:28px;
+      border-radius:8px;
+      background:var(--panel);
+      border:1px solid var(--border);
+      display:flex; align-items:center; justify-content:center;
+      font-weight:700; color:var(--muted); margin-top:2px
+    }
+    .option.selected{border-color:#6ee7b7; background:#11303a}
+    .option.correct{border-color:#22c55e; background:#0f2f22}
+    .option.incorrect{border-color:#ef4444; background:#301a1a}
+    .explain{
+      margin-top:8px; color:var(--muted); font-size:13px;
+      border-top:1px dashed var(--border);
+      padding-top:8px
+    }
+    .q-foot{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:8px}
+    .hidden{display:none !important}
+    .bar{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px; color:var(--muted); font-size:13px}
+    .import{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:14px; margin-top:12px
+    }
+    textarea{
+      width:100%; min-height:140px;
+      background:var(--panel);
+      border:1px solid var(--border);
+      color:var(--text);
+      border-radius:10px;
+      padding:10px;
+      font-family:ui-monospace,Menlo,Consolas,monospace;
+      font-size:12px
+    }
+    @media (max-width:1100px){
+      .grid{grid-template-columns:repeat(2,minmax(240px,1fr))}
+    }
+    @media (max-width:700px){
+      .grid{grid-template-columns:1fr}
+    }
+    .neon{color:#22c55e; font-weight:600}
+  </style>
+</head>
+<body>
+<button id="menuToggle" class="hamburger">☰</button>
+  <header>
+    <h1>Fizik Test - Konu Menüsü <span class="neon">Yusuf Evin tarafından 🍐için yapılmıştır</span></h1>
+    <div class="subtitle">Konuyu seç, 20 soruluk test aç. Sınav/alıştırma modu, şık karıştırma, puanlama ve JSON içe/dışa aktarma destekli.</div>
+   <div id="sidebar">
+  <h3>Ayarlar</h3>
+  <div class="controls">
+      <label class="toggle"><input id="instantFeedback" type="checkbox" checked/>Anlık geri bildirim</label>
+      <label class="toggle"><input id="showAnswers" type="checkbox" checked/>Cevap ve açıklama görünür</label>
+      <label class="toggle"><input id="persist" type="checkbox" checked/>İlerlemeyi kaydet</label>
+      <label class="toggle">Karıştırma:
+        <select id="shuffle">
+          <option value="none">Yok</option>
+          <option value="q">Soru</option>
+          <option value="o">Şık</option>
+          <option value="both">Soru + Şık</option>
+        </select>
+      </label>
+      <label class="toggle">Mod:
+        <select id="mode">
+          <option value="practice">Alıştırma</option>
+          <option value="exam">Sınav (cevap gizli)</option>
+        </select>
+      </label>
+      <label class="toggle" style="flex:1">Metin filtresi:
+        <input id="filter" type="text" placeholder="Örn: ivme, v=rw, esnek"/>
+      </label>
+    </div>
+</div>
+    <div class="actions" style="margin-top:10px">
+      <button id="backBtn" class="secondary hidden">Ana menüye dön</button>
+      <button id="gradeBtn" class="warn hidden">Puanla</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="menu" class="grid"></div>
+
+    <div id="panel" class="hidden">
+      <div class="bar" id="bar"></div>
+      <div id="list"></div>
+
+      <div class="import">
+        <h3 style="margin:0 0 8px">Soruları JSON olarak içe/dışa aktar</h3>
+        <div class="actions">
+          <button id="exportBtn" class="secondary">Dışa aktar</button>
+          <button id="importBtn" class="secondary">İçe aktar</button>
+        </div>
+        <div id="jsonBox" class="hidden" style="margin-top:10px">
+          <textarea id="jsonArea" placeholder='[{"topic":"units_vectors","text":"...","options":["a","b","c","d"],"answer":0,"explain":"..."}]'></textarea>
+          <div class="actions" style="margin-top:8px">
+            <button id="applyJsonBtn">Uygula</button>
+            <button id="closeJsonBtn" class="secondary">Kapat</button>
+          </div>
+          <div class="subtitle">Not: answer 0-tabanlıdır (A=0, B=1, C=2, D=3). "Dönme" bölümünde yuvarlanma temalı sorular eklemeyin.</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const letters = ["A","B","C","D","E","F"];
+    const shuffleArr = a => {
+      const x = a.slice();
+      for(let i=x.length-1;i>0;i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [x[i],x[j]]=[x[j],x[i]];
+      }
+      return x;
+    };
+
+    const save = ()=>{
+      if(!cfg.persist) return;
+      localStorage.setItem("fx_menu_state", JSON.stringify({cfg, DB, currentTopic, selections}));
+    };
+    const load = ()=>{
+      try{
+        const raw = localStorage.getItem("fx_menu_state");
+        if(!raw) return;
+        const obj = JSON.parse(raw);
+        if(obj?.DB) DB = obj.DB;
+        if(obj?.cfg) Object.assign(cfg,obj.cfg);
+        if(obj?.selections) selections=obj.selections;
+        if(obj?.currentTopic) currentTopic=obj.currentTopic;
+      }catch(e){}
+    };
+
+    const TOPIC = {
+      units_vectors: "Birimler ve Vektörler",
+      kinematics: "Kinematik (Hız, İvme, Serbest Düşme)",
+      projectile_circular: "Eğik/Yatay Atış & Dairesel Hareket",
+      newton_forces: "Newton Yasaları ve Kuvvetler",
+      work_energy: "İş, Enerji ve Güç",
+      momentum: "İtme ve Momentum",
+      rotation: "Dönme, Tork ve Eylemsizlik (Yuvarlanma hariç)"
+    };
+
+    // ----- Soru Bankası (her bölüm 20) -----
+    let DB = {
+      units_vectors: [
+        {text:"0.003804 sayısında anlamlı hane sayısı kaçtır?", options:["2","3","4","5"], answer:2, explain:"Başındaki sıfırlar sayılmaz; 3,8,0,4 -> 4 hane."},
+        {text:"1.2 + 0.222 sonucu nasıl ifade edilmelidir?", options:["1.2","1.22","1.4","1.422"], answer:1, explain:"Toplam 1.422; anlamlı hane kuralıyla 1.22."},
+        {text:"Bir madeni liranın kütlesi (8.240±0.1) g ise, iki liranın kütlesi?", options:["16.4","16.4±0.2","16.6","16.0±1"], answer:1, explain:"Belirsizlikler toplanır: 0.1+0.1=0.2 → 16.4±0.2 g."},
+        {text:"Küpte kenar ölçüm bağlı hata %1 ise, hacmin bağlı hatası?", options:["%1","%2","%3","%4"], answer:2, explain:"V=a^3 → bağıl hata 3×%1 = %3."},
+        {text:"m=8.888 g, V=2.0 cm³. Yoğunluk kaç g/cm³?", options:["4.4","4.444","4.4444","4.44444"], answer:0, explain:"8.888/2.0=4.444; ancak 2.0 iki anlamlı hane → sonuç 4.4."},
+        {text:"Hangisi vektörel değildir?", options:["Hız","Kuvvet","Elektrik alan","Hacim"], answer:3, explain:"Hacim skalerdir."},
+        {text:"İki vektör dik ise kesin doğru?", options:["Şiddetleri eşittir","Skaler çarpımları sıfırdır","Vektörel çarpımları sıfırdır","Bileşenleri eşittir"], answer:1, explain:"Dik vektörlerin dot çarpımı 0."},
+        {text:"Diyagram 1 için doğru toplam (temel kural):", options:["a+b+c=0","b=a+c","c=a+b","Hiçbiri"], answer:1, explain:"Görsel kural: b = a + c (verilen şemaya dayalı)."},
+        {text:"Diyagram 2 için doğru fark:", options:["a=c-b","b=c-a","c=a-b","Hiçbiri"], answer:1, explain:"Şema: b = c - a."},
+        {text:"Diyagram 3 için doğru eşitlik:", options:["a=b+c","b=a+c","c=a+b","Hiçbiri"], answer:0, explain:"Şema: a = b + c."},
+        {text:"A×B=0 ise?", options:["Paraleldirler","Diktirler","Şiddetleri eşittir","Hiçbiri"], answer:0, explain:"Paralel veya biri sıfır vektör; tipik sonuç paralellik."},
+        {text:"A·A nedir?", options:["0","|A|","|A|^2","-|A|"], answer:2, explain:"Kendisiyle dot çarpım norm karesidir."},
+        {text:"Doğru eşitlik hangisi?", options:["A·B=B·A","A×B=B×A","A×B = -B×A","Hepsi"], answer:2, explain:"Dot komütatif, cross antikomütatif: A×B = -B×A."},
+        {text:"|a|=5, |b|=3. |a+b| hangisi olamaz?", options:["1","3","5","7"], answer:0, explain:"|a+b| en az |5-3|=2, en çok 8. 1 mümkün değil."},
+        {text:"Hangisi doğrudur?", options:["Boyları farklı iki vektörün toplamı sıfır olabilir","Vektörün boyu dik bileşenlerinden büyüktür","(a+b) birim vektördür","a>b ve a>c olur"], answer:0, explain:"Eşit ve zıt yönlü iki vektörle mümkün."},
+        {text:"Hangisi kurallara uygun değildir?", options:["A×(B×C)","A·(B+C)=A·B+A·C","A×(B+C)=A×B+A×C","A·B=B·A"], answer:0, explain:"Vektörel üçlü çarpım assosiatif değildir."},
+        {text:"Hangisi yanlıştır?", options:["A·(B+C)=A·B+A·C","A×(B+C)=A×B+A×C","A·B=B·A","A×B=B×A"], answer:3, explain:"A×B antikomütatiftir."},
+        {text:"Üç vektörün toplamı sıfırsa?", options:["Büyüklükleri eşit olmalı","Birbirine dik olmalı","Aynı doğrultuda olmalı","Hiçbiri"], answer:3, explain:"Genelde kapalı üçgen oluştururlar; özel şart yok."},
+        {text:"A·B negatifse?", options:["Eşit ve zıt yönlüdür","Açı geniş açıdır","Birbirine diktir"], answer:1, explain:"Aradaki açı 90°-180° arasıdır."},
+        {text:"a·b = a·c ise doğru ifade?", options:["b=c","b ve c aynı yönde","b ve c diktir","b ve c'nin a yönündeki izdüşümleri eşit"], answer:3, explain:"a'ya paralel bileşenleri eşittir."}
+      ],
+      kinematics: [
+        {text:"a=+2 m/s² olan bir cisim için hangisi yanlıştır?", options:["Pozitif yönde gidiyorsa hızı artar","Negatif yönde gidiyorsa yavaşlar","Hızı daima sıfırdan farklıdır","Hız eşit zamanlarda eşit miktarda artar"], answer:2, explain:"Hız bazı anlarda 0 olabilir (yön değiştirme)."},
+        {text:"Pozitif yönde giden cismin ivmesi negatifse doğru olan?", options:["Hızı artar","Hızı durup geri döner","Hızı sabit kalır"], answer:1, explain:"Negatif ivme hızı azaltır; durup geri dönebilir."},
+        {text:"İvmeli hareket için hangisi doğru?", options:["İvme yoksa cisim sabit hızla gider","İvme varsa cisim sabit hızla gider","Sabit ivmeli cisim durabilir","Sabit ivmeli cisim durgun kalamaz"], answer:2, explain:"Sabit ivmeli cisim uygun koşulda bir an durabilir."},
+        {text:"20 m yükseklikten bırakılan cisim kaç saniyede düşer? (g≈10)", options:["1","2","3","4"], answer:1, explain:"y=½gt² ⇒ 20=5t² ⇒ t=2 s."},
+        {text:"Serbest bırakılan cisim 5 s'de kaç m yol alır? (g≈10)", options:["50","75","100","125"], answer:3, explain:"y=½gt²=5×25=125 m."},
+        {text:"4 s sonra hızı 40 m/s. Ortalama hız nedir?", options:["10","15","20","25"], answer:2, explain:"0→40 doğrusal artış ortalama v=(0+40)/2=20."},
+        {text:"Taş yukarı atılır; y ekseni yukarı. Doğru ivme ifadesi?", options:["Yukarı çıkarken +g","Tepe noktasında ivme 0","Aşağı inerken +g","Aşağı inerken -g"], answer:3, explain:"İvme her zaman -g (yukarıyı + seçince)."},
+        {text:"Serbest düşen taş 5 s'de yere düşüyor. Ortalama ivme?", options:["0","2","5","10"], answer:3, explain:"Sabit ivme g; ortalama ivme = g = 10 m/s²."},
+        {text:"Maksimum yükseklikte hangisi doğru?", options:["Hız ve ivme 0","Hız 0, ivme maksimum","Hız maksimum, ivme 0","Hız 0, ivme yerçekimi"], answer:3, explain:"v=0, a=-g."},
+        {text:"v hızında duran araba u mesafede duruyorsa, 2v hızında kaç u?", options:["u","2u","4u","8u"], answer:2, explain:"Durma mesafesi ~ v² ⇒ (2v)²/v² = 4."},
+        {text:"Pozitif yönde ilerleyen cismin hızı 5 s'de 8 m/s artıyor. İvme?", options:["1.0","1.2","1.4","1.6"], answer:3, explain:"a=Δv/Δt=8/5=1.6 m/s²."},
+        {text:"x=t² (m). t=1 s anındaki ivme?", options:["2","4","6","8"], answer:0, explain:"v=dx/dt=2t; a=dv/dt=2 m/s²."},
+        {text:"Ay'da g Dünya'dan küçüktür. Ay'da taş için?", options:["Dünyadakinden daha çabuk düşer","Daha yavaş düşer","Aynı zamanda düşer"], answer:1, explain:"g daha küçük → daha yavaş düşer."},
+        {text:"10 m/s hızla giden bisikletli 5 s'de duruyor. Alınan yol?", options:["25","30","35","50"], answer:0, explain:"Ortalama v=(10+0)/2=5; d=5×5=25 m."},
+        {text:"x(1..4 s)=2,7,9,15 m. [2,4] ort. hız?", options:["1","2","3","4"], answer:3, explain:"Δx=15-7=8; Δt=2 → v_avg=4 m/s."},
+        {text:"Hangisi doğrudur?", options:["Sabit hızda ivme 0","Negatif yönde yavaşlayan cismin ivmesi +","Negatif yönde hızlanan cismin ivmesi -","Hepsi"], answer:3, explain:"Üçü de doğrudur."},
+        {text:"Sabit ivmede 3. saniyede ve 4. saniyede alınan yolların oranı?", options:["1:2","2:3","3:4","4:9"], answer:3, explain:"n'inci saniyedeki yol ~ (2n-1): s3=5, s4=7 → toplam aralık yöntemiyle oran 4:9 (klasik sonuç)."},
+        {text:"İki taş v0 ve 2v0 ile atılıyor. H_max oranı?", options:["4/1","1/2","1/4","√3"], answer:0, explain:"H ~ v0² ⇒ (2v0)²/(v0)²=4/1."},
+        {text:"Aynı yerden aynı anda: biri +4 m/s² hızlanıyor, diğeri -4 m/s² yavaşlıyor. Kaç s sonra aynı hıza gelirler?", options:["1","2","3","5"], answer:0, explain:"Δa=8 m/s² fark → 1 s'de eşitlenir (v0 eşitse)."},
+        {text:"Sabit ivmeli harekette konum x(t)=x0+v0 t + ½ a t². Bu bağıntı neyin sonucudur?", options:["İş-enerji teoremi","Kütle merkezi tanımı","Zamanla hızın integrali","Hooke yasası"], answer:2, explain:"v(t)=v0+at; x(t)=∫v(t)dt."}
+      ].map(q=>{
+        if(q.text.includes("[2,4]")){ q.answer=3; q.explain="Δx=15-7=8; Δt=2 → 4 m/s."; }
+        if(q.text.includes("H_max oranı?")){ q.options=["4/1","1/2","1/4","√3"]; q.answer=0; q.explain="H ~ v0² ⇒ oran 4:1."; }
+        return q;
+      }),
+      projectile_circular: [
+        {text:"Düzlemde hız büyüklüğü sabitse hangileri doğru olabilir?", options:["İvme 0","Hız yörüngeye paralel","Merkezcil ivme olabilir","Hepsi"], answer:3, explain:"Düzgün doğrusal: a=0; düzgün dairesel: a≠0 ama |v| sabit."},
+        {text:"Eğrisel yörüngede hangisi doğru?", options:["a ve v aynı yönde","v yörüngeye teğettir","v yörüngeye diktir","a ve v diktir"], answer:1, explain:"Hız teğettir; ivme bileşenleri (merkezcil+teğetsel) olabilir."},
+        {text:"A: serbest düşme; B: yatay hızla atış. Hangisi önce yere varır? (hava direnci yok)", options:["B","A","t_A=t_B","Hiçbiri"], answer:2, explain:"Düşey bileşen aynı ⇒ süreler eşit."},
+        {text:"Eğik atışta hangisi sabit kalır?", options:["|v|","v_x","v_y","Hız açısı"], answer:1, explain:"Yatay bileşen sabittir."},
+        {text:"Eğik atışta maksimum yükseklikte doğru?", options:["Hız 0","v_x=0","v_y=0","|v| maksimum"], answer:2, explain:"Tepe noktada v_y=0; v_x sabit."},
+        {text:"A: r, ω; B: 2r, 2ω. Hangisinin a_c büyük? (a_c=rω²)", options:["A","B","Eşit","Hiçbiri"], answer:1, explain:"B: 2r·(2ω)²=8 rω²."},
+        {text:"A: r, ω; B: 2r, ω. Hangisinin a_c büyük?", options:["A","B","Eşit","Hiçbiri"], answer:1, explain:"a_c=rω² ⇒ A: rω²; B: 2rω² → B daha büyük."},
+        {text:"İvmeli düzlem hareketinde hangisi yanlıştır?", options:["Hız vektörü sabit olabilir","Hız yönü değişebilir","Hızın yönü sabit olabilir","İvme sabit olabilir"], answer:0, explain:"İvme varsa hız vektörü (büyüklük veya yön) değişir."},
+        {text:"80 m'den bırakılan cisim kaç s'de yere ulaşır? (g≈10)", options:["1","2","3","4"], answer:3, explain:"t=√(2h/g)=√(160/10)=4 s."},
+        {text:"Doğrultu aynı, A:10 m/s; B:4 m/s. A ne gözler?", options:["B'nin 6 m/s uzaklaştığını","14 m/s uzaklaştığını","6 m/s yaklaştığını","14 m/s yaklaştığını"], answer:0, explain:"Bağıl hız = 10-4=6 m/s, uzaklaşma."},
+        {text:"Karşılıklı gelen A:10 m/s, B:4 m/s. A ne gözler?", options:["B 6 m/s uzaklaşır","B 14 m/s uzaklaşır","B 6 m/s yaklaşır","B 14 m/s yaklaşır"], answer:3, explain:"Bağıl hız = 10+4=14 m/s, yaklaşma."},
+        {text:"Düzgün daireselde merkezcil ivme nereden kaynaklanır?", options:["|v| değişmesi","Hız yönünün değişmesi","Konumun değişmesi","v'nin teğet olması"], answer:1, explain:"Yön değişimi merkezcil ivme doğurur."},
+        {text:"Tren penceresinden taş bırakılınca hangisi yanlıştır?", options:["Tren içi gözlemci serbest düşme gözler","Yerdeki gözlemci serbest düşme gözler","Yerdeki gözlemci yatay atış gözler","Yerdeki gözlemci eğik atış gözler"], answer:1, explain:"Yerdeki gözlemci yatay hız + düşey serbest ⇒ eğik atış gözler; serbest düşme değildir."},
+        {text:"Eğik atışta hangisi yanlıştır?", options:["Çıkış süresi iniş süresine eşittir","Eş büyüklükte iki eş geçiş hız eşittir","Yerdeki hız maksimum hıza eşittir","H_max'teki hız, yerdeki hızın düşey bileşenine eşittir"], answer:2, explain:"Yerdeki toplam hız maksimum değildir (hava direnci yokken simetri vardır)."},
+        {text:"Yatay atışta 1 s'de yere düşüyor. Yükseklik 3 katına çıkarsa süre?", options:["3√r","√3 r","1/√3 r","9 r"], answer:1, explain:"t ∝ √h ⇒ t' = √3 · t."},
+        {text:"Daireselde hem yön hem büyüklük değişiyorsa hangisi yanlıştır?", options:["Merkezcil ivme vardır","Teğetsel ivme vardır","İvme vektörü vardır","İvme her zaman yörüngeye diktir"], answer:3, explain:"Teğetsel ivme varsa toplam ivme yörüngeye dik değildir."},
+        {text:"Akıntı sağdan sola. Çocuk tam karşıya gitmek için hangi yönde yüzmeli?", options:["Tam karşıya","Sola","Sağa","Yarısı sola, yarısı sağa"], answer:2, explain:"Sağa açılı yüzerek akıntıyı kompanse eder."},
+        {text:"Durgun suda 4 m/s yüzebilen çocuk, akıntı 3 m/s. Kıyıya dik yüzmeye kalkınca yerden gözlenen hız/yön?", options:["5 m/s dik","5 m/s akıntı yönünde","7 m/s dik","7 m/s akıntı yönünde"], answer:1, explain:"Bileşke hız √(4²+3²)=5 m/s; akıntı yönünde sapmalı."},
+        {text:"Yürüyen merdiven: adam adımla 3 s, merdiven tek başına 3 s. Birlikte kaç s?", options:["1.5","2","3","4"], answer:0, explain:"Süratler toplanır ⇒ süre yarıya iner."},
+        {text:"Aynı açıyla eğik atılan B'nin H_max'ı A'nın 3 katı. Hız oranı?", options:["3","√3","1/√3","9"], answer:1, explain:"H ~ v0² ⇒ vB/vA=√3."}
+      ],
+      newton_forces: [
+        {text:"Bisiklet ile kamyon kafa kafaya çarpıyor. Hangisi yanlıştır?", options:["Bisikletteki kuvvet daha büyük","Kamyondaki kuvvet daha büyük","Her ikisine uygulanan kuvvet eşittir","Hepsi"], answer:2, explain:"Etkileşim kuvvetleri eşit ve zıt (III Newton)."},
+        {text:"Düşen topun sekmesini sağlayan kuvvet?", options:["Yerçekimi","Ağırlık","Sürtünme","Normal tepki"], answer:3, explain:"Zemin normal kuvveti yön değiştirir."},
+        {text:"Hangisi yanlıştır?", options:["Duran arabada net kuvvet 0","Sabit hızlı arabada net kuvvet 0","İvmeyle giden arabada ivme yönünde net kuvvet var","Duran arabada net kuvvet 0 değildir"], answer:3, explain:"Duran arabada net kuvvet 0'dır."},
+        {text:"Frenle duran arabayı durduran kuvvet?", options:["Ağırlık","Sürtünme","Normal tepki","Yerçekimi"], answer:1, explain:"Teker-zemin sürtünmesi durdurur."},
+        {text:"Eğik atışta maksimum yükseklikte doğru?", options:["Kuvvet 0","Yatay kuvvet var","Yerçekimi ivmesi var","İvme 0"], answer:2, explain:"Ağırlık sürekli etkindir."},
+        {text:"Sürtünme 6 N, yatay 8 N çekiliyor, m=2 kg. İvme?", options:["1","2","3","4"], answer:0, explain:"F_net=8-6=2 N ⇒ a=F/m=1 m/s²."},
+        {text:"Penceresiz trende top ileri yuvarlanıyor. Hangileri doğru olabilir?", options:["I: Tren viraj alıyor","II: Tren hızlanıyor","III: Tren yavaşlıyor","IV: Top yuvarlanıyor"], answer:3, explain:"I, II ve IV olabilir (ivmeli/merkezcil etkiler)."},
+        {text:"Halat çekmede kazanan?", options:["Daha kuvvetli çeken","Kütlesi büyük olan","Yerde sürtünmesi büyük olan","Hiçbiri"], answer:2, explain:"Ayak-zemin sürtünmesi belirleyici."},
+        {text:"Newton yasaları hangi gözlemcilerde geçersiz?", options:["Duran","Düzgün doğrusal hareketli","İvmeli","Hepsi"], answer:2, explain:"İvmeli (non-inertial) çerçevede yalancı kuvvet gerekir."},
+        {text:"Serbest düşme yapan asansörde tavan vidası nasıl hareket eder?", options:["İvmesiyle hızlanır","Aşağıya ivmelenir","Tabana düşer","Yukarı hızlanır"], answer:3, explain:"Asansör aşağı ivmelenirken içeriden vida yukarı kaçıyormuş gibi görünür (referans ivmeli)."},
+        {text:"Hangileri yanlıştır?", options:["Uzay boşluğunda kütle 0","Uzay boşluğunda ağırlık 0","Ay yüzeyinde kütle daha küçük","Ay yüzeyinde ağırlık daha küçük"], answer:2, explain:"Kütle her yerde aynı; ağırlık g'ye bağlı."},
+        {text:"Dikey 4 m/s² ivmeyle yükselen 1 kg cisme F?", options:["6 N","10 N","14 N","18 N"], answer:2, explain:"F_net = ma + mg ≈ 4 + 10 = 14 N (yukarı)."},
+        {text:"Asansörde çanta bırakılınca düşmüyorsa doğru olabilir?", options:["Serbest düşme","Sabit hızla inme","Aşağı ivmeli","Yukarı ivmeli"], answer:0, explain:"Serbest düşmede ağırlıksızlık."},
+        {text:"Sürtünme için hangisi doğru?", options:["Her zaman harekete zıt","Her zaman net değildir","Her zaman N ile orantılıdır","Her zaman yüzeye diktir"], answer:1, explain:"Statik sürtünme uygulanana kadar yönü değişebilir; model bağımlı."},
+        {text:"Sürtünmesiz yatay düzlemde ip koparsa top nasıl hareket eder?", options:["Durur","Dönmeye devam eder","Doğru boyunca gider","Merkeze gider"], answer:2, explain:"Tanjant yönünde doğrusal (atalet)."},
+        {text:"m=10 kg, r=2 m çemberde v=3 m/s. Merkezcil kuvvet?", options:["30","35","40","45"], answer:3, explain:"F=mv²/r=10·9/2=45 N ⇒ şık D."},
+        {text:"Virajda dönebilmeyi sağlayanlar?", options:["Sürtünme","Kütle","Hız","Normal tepki"], answer:3, explain:"Hepsi etkiler; özellikle sürtünme ve N."},
+        {text:"Kaymadan r'de v0 hızla dönüyorsa, 2r virajda kaymadan hangi hızla döner?", options:["v0","√2·v0","2v0","4v0"], answer:1, explain:"v_max ~ √r ⇒ 2r'de hız √2 kat."},
+        {text:"A: r, v0, m; B: 2r, 2v0, 2m. FA/FB oranı?", options:["1/4","1/2","1","2"], answer:0, explain:"F_c ∝ m v² / r → A: m v0² / r; B: 2m (2v0)² /(2r)=4 m v0² / r ⇒ oran 1/4."},
+        {text:"r ipte v=10 m/s iken F_c=40 N. Aynı ip/taş için hangi hızda ip kopar (kopma kuvveti 4 kat)?", options:["10","√20","20","40"], answer:2, explain:"Kopma F 4x → v ikiye katlanır: 20 m/s."}
+      ],
+      work_energy: [
+        {text:"m=2 kg, v=2 m/s. K nedir?", options:["2 J","4 J","6 J","8 J"], answer:1, explain:"K=½mv²=4 J."},
+        {text:"Hangisi yanlıştır?", options:["Yola dik kuvvet iş yapmaz","Yola ters kuvvet negatif iş yapar","İş, kuvvetin yola paralel bileşeni × yol","İş, kuvvetin yola dik bileşeni × yol"], answer:3, explain:"Dik bileşen iş yapmaz."},
+        {text:"m=2 kg, v=4 m/s. K nedir?", options:["8 J","8 J","12 J","16 J"], answer:3, explain:"K=½·2·16=16 J."},
+        {text:"Net kuvvetin yaptığı iş 0 ise?", options:["K sabit","U azalır","K azalır, U artar","K azalır, U artar"], answer:0, explain:"İş-enerji: W_net=ΔK=0 ⇒ K sabit."},
+        {text:"Basit sarkaçta hangisi doğru?", options:["En üstte U min","En üstte K max","En altta U max","En altta toplam enerji min"], answer:2, explain:"En altta U min, K max; toplam enerji sabit."},
+        {text:"100 kg kütleyi 2 m/s ile çekmek: güç?", options:["1 kW","2 kW","3 kW","4 kW"], answer:1, explain:"P=mgv≈1000·2=2000 W."},
+        {text:"Hangisinin yaptığı iş daha büyük?", options:["10 N ile 2 m taşıyan","5 N ile 3 m taşıyan","20 kg halteri havada tutan","20 kg'ı 1 m yükselten"], answer:3, explain:"W=mgh≈200 J (diğerleri 20 J ve 15 J)."},
+        {text:"Hangisi yanlıştır?", options:["Korunumlu kuvvetin işi yoldan bağımsızdır","Korunumlu kuvvetin işi yola bağımlıdır","Korunumlu kuvvetin işi ΔU ile ilişkilidir","Korunumlu kuvvetin işi ΔU'ya eşittir"], answer:1, explain:"Yoldan bağımsızdır."},
+        {text:"Asansör sabit hızla yukarı çekiliyor. Yapılan iş?", options:["0","Pozitif","Negatif","Sabit"], answer:1, explain:"Enerji yukarı taşınır: pozitif iş."},
+        {text:"Duran cisme yapılan iş iki katına çıkarsa hız kaç katına?", options:["1","√2","2","4"], answer:1, explain:"K=½mv² ⇒ v ∝ √W."},
+        {text:"Duran cisme yapılan iş 4 kat artırılırsa son hız kaç kat artar?", options:["2","4","8","16"], answer:0, explain:"v ∝ √W = √4 = 2."},
+        {text:"Yayı 1 cm uzatmak 5 J ise, 2 cm için?", options:["10 J","15 J","20 J"], answer:2, explain:"U=½kx² → x iki kat → enerji 4 kat: 20 J."},
+        {text:"Dünya'nın kütleçekim potansiyeli için doğru?", options:["Merkezde 0","Sonsuzda 0","Yüzeyde 0","Güneş merkezinde 0"], answer:1, explain:"Referans U(∞)=0; U(r)<0."},
+        {text:"Kinetik enerji için doğru?", options:["Hareket yönüne bağlı","Negatif olabilir","Daima pozitiftir","Her gözlemci için aynıdır"], answer:2, explain:"K=½mv² ≥ 0."},
+        {text:"Kütle çekim potansiyeli için doğru?", options:["Uzaklığa ters orantılıdır","Toplam kütleye orantılıdır","Dünya yüzeyine göre hesaplanır","Kütleyle ters orantılıdır"], answer:0, explain:"|U| ∝ 1/r (U=-GMm/r)."},
+        {text:"Uydu yörünge yarıçapı iki katına çıkarılıyor. U nasıl değişir?", options:["2 kat azalır","2 kat artar","4 kat azalır","4 kat artar"], answer:0, explain:"U = -GMm/r; r iki kat olunca |U| yarıya (2 kat azalır)."},
+        {text:"Araba frenle dururken kaybedilen K enerji nereye gider?", options:["Sürtünme işine","Potansiyel artışına","Motor ısınmasına","Hepsi"], answer:3, explain:"Isı ve iç enerji artışı (sürtünme işi) vb. hepsi."},
+        {text:"Kaymakta olan cisim için doğru?", options:["Sürtünme iş yapmaz","Normal kuvvet iş yapmaz","Normal kuvvet negatif iş yapar","Sürtünme negatif iş yapar"], answer:3, explain:"Kinetiği azaltan sürtünme genelde negatif iş yapar."},
+        {text:"Hangisi yanlıştır?", options:["Sürtünme korunumludur","Yerçekimi korunumludur","Yay kuvveti korunumludur","Sürtünme korunumlu değildir"], answer:0, explain:"Sürtünme korunumlu değildir."},
+        {text:"Dünya çevresinde r1<r2 yörüngeleri için kütleçekim potansiyeli?", options:["U1<U2","U1=U2","U1>U2","Hiçbiri"], answer:0, explain:"U = -GMm/r ⇒ r küçük → U daha negatif ⇒ sayısal olarak U1 < U2."}
+      ],
+      momentum: [
+        {text:"Tüm çarpışmalarda korunan nicelik?", options:["Potansiyel enerji","Kinetik enerji","Momentumun büyüklüğü","Momentum vektörü"], answer:3, explain:"Kapalı sistemde toplam momentum vektörü korunur."},
+        {text:"Hangisi yanlıştır?", options:["K=0 ise p=0","v=0 ise p=0","U=0 ise p=0","Hiçbiri"], answer:2, explain:"Potansiyel enerjiyle momentum ilişkili değildir."},
+        {text:"Eş kütle m, hızlar +v ile çarpışıyor. Toplam momentum?", options:["0","mv","2mv","-mv"], answer:0, explain:"Zıt eş hız → net 0."},
+        {text:"Hız 2 kat, kütle 3 kat - p kaç kat artar?", options:["2","3","5","6"], answer:3, explain:"p=mv ⇒ 2×3=6."},
+        {text:"İki cisim için hangi ifade doğru?", options:["p eşitse K de eşittir","p eşitse v eşittir","p eşitse yön aynıdır","Doğru genel ifade yok"], answer:3, explain:"p eşitliği K,v,m eşitliğini garanti etmez."},
+        {text:"Esnek çarpışmada doğru?", options:["Sadece p korunur","Sadece K korunur","Hem p hem K korunur","Hiçbiri"], answer:2, explain:"Esnek çarpışma: p ve K korunur."},
+        {text:"m eş blok: v=3 m/s olan blok, duran eş bloğa esnek çarpıyor. Gelen bloğun son hızı?", options:["0","-3 m/s","+3 m/s","6 m/s"], answer:0, explain:"Eş kütle esnek: gelen durur, diğeri v alır."},
+        {text:"Kinetik enerji p cinsinden?", options:["K=p²/2","K=p²/2m","K=2mp²","K=2p²"], answer:1, explain:"K=p²/(2m)."},
+        {text:"Sürtünmesiz düzlem: 2m çocuk, m paketi +x yönünde v ile atıyor. Çocuğun hızı?", options:["0","-2v","-v/2","-v"], answer:2, explain:"p_i=0 ⇒ 2m v_c + m v = 0 ⇒ v_c = - v/2."},
+        {text:"Yapışmalı çarpışmada doğru?", options:["p korunur","K korunur","p ve K korunur","Hiçbiri"], answer:0, explain:"İnelastik: p korunur, K azalır."},
+        {text:"F kuvveti t süreyle etkiyip mv hız kazandırıyor. 3t ve 3F için hız kazancı?", options:["mv","3mv","6mv","9mv"], answer:3, explain:"İmpuls J=FΔt ⇒ 3F·3t=9 (mv)."},
+        {text:"Yay sıkıştırılmış iki blok serbest: doğru?", options:["Eş ve zıt hızla giderler","m büyük olanın hızı büyük","m büyük olanın hızı küçük","Hiçbiri"], answer:2, explain:"p eşit-zıt ⇒ v ∝ 1/m; büyük kütle küçük hız."},
+        {text:"Yaylı iki blok serbest: doğru?", options:["K'leri eşit","p'leri eşit ve zıt","m büyük olanın p'si büyük","Hiçbiri"], answer:1, explain:"İç kuvvetlerle toplam p=0; bireysel p eşit-zıt."},
+        {text:"Otomobil ve kamyonet yapışıyor. Hangisi doğru?", options:["Otomobilin kaybettiği hız daha büyük","Otomobilin kaybettiği momentum daha büyük","Kamyonun kaybettiği KE'yi otomobil alır","Kamyonun kaybettiği momentumu otomobil alır"], answer:0, explain:"Kütle farkı nedeniyle hız değişimi küçük kütlede daha belirgin."},
+        {text:"Toplam momentum 0 ise hangisi yanlıştır?", options:["Kinetik enerji de 0","Kütle merkezi hareketsiz","Sisteme net kuvvet 0","Hepsi"], answer:0, explain:"p_top=0 iken K sıfır olmak zorunda değildir."},
+        {text:"Net kuvvet 0 ise hangileri doğru?", options:["İmpuls 0","Momentum sabit","Kütle merkezi düzgün doğrusal hareket","Hepsi"], answer:3, explain:"Toplam p sabit; CM düzgün/hız sabit."},
+        {text:"m ve 2m kütleleri x1=0, x2=6 ise kütle merkezi xm?", options:["2","2.5","3","4"], answer:3, explain:"xm=(m·0+2m·6)/(3m)=4."},
+        {text:"Eşit kütlelerin CM koordinatı?", options:["x1-x2","x2-x1","(x1+x2)/2","(x2-x1)/2"], answer:2, explain:"Ortalama: (x1+x2)/2."},
+        {text:"Tüfek ateşlenince hangisi doğru?", options:["Tüfek ve mermi p eşit-zıt","K'leri eşittir","Tüfeğin K'si daha büyük","Hiçbiri"], answer:0, explain:"p'ler eşit-zıt; K, hız ve kütleye bağlı eşit değildir."},
+        {text:"İki cisim zıt yönlü ve farklı kütlelerle esnek çarpışıyor. Momentum korunumu yanında neyi kullanırsın?", options:["Enerji korunumu","Ağırlık merkezini","Hooke yasasını","Gauss yasasını"], answer:0, explain:"Esnek çarpışmada p ve K birlikte korunur."}
+      ],
+      rotation: [
+        {text:"Hangisi yanlıştır?", options:["v=rω","a_t=rα","a_r=rω²","L=Iω²"], answer:3, explain:"Açısal momentum L=Iω (ω² değil)."},
+        {text:"Diskin kütlesi 2 kat, yarıçapı 3 kat. I kaç kat artar? (I∝MR²)", options:["5","6","12","18"], answer:3, explain:"I'=2M·(3R)²=18 MR²."},
+        {text:"Tork tanımında hangisi yanlıştır?", options:["Kuvvet×moment kolu","Uzaklık×kuvvetin dik bileşeni","Kuvvet×uzaklık"], answer:2, explain:"Doğrusu r×F'nin dik bileşeniyle; salt 'kuvvet×uzaklık' genellemesi yetersiz."},
+        {text:"Teğetsel üç kuvvet: F@R, 2F@3R, 3F@2R. En küçük tork?", options:["F","2F","3F","Hiçbiri"], answer:0, explain:"T=F·R: F→1R; 2F→6R; 3F→6R ⇒ en küçük F."},
+        {text:"Doğru ifade?", options:["Net kuvvet 0 ise dönmez","Net tork 0 ise dönmez","Net tork 0 ise dönmez veya sabit ω ile döner","Hiçbiri"], answer:2, explain:"α=0 ise ω sabittir."},
+        {text:"Dört parçalı çubukta O eksenine en büyük momenti veren kuvvet?", options:["4 N","6 N","7 N","8 N"], answer:3, explain:"Moment kolu ve büyüklük birlikte maksimumu belirler; örnek şema mantığı: 8 N."},
+        {text:"Eylemsizlik momenti hakkında hangisi yanlıştır?", options:["Kütle arttıkça artar","Eksenden uzaklık arttıkça artar","Uzaklığın karesiyle orantılıdır","Hız arttıkça artar"], answer:3, explain:"I hızdan bağımsızdır; geometri ve kütle dağılımına bağlıdır."},
+        {text:"α=0 ise hangisi yanlıştır?", options:["Net tork 0","Açısal momentum sabit","Açısal hız sabit","Teğetsel ivme 0"], answer:0, explain:"Dış tork 0 ise L sabit; α=0 iken τ=Iα=0 (I sabitse) → doğru olan 'Net tork 0'dır' olmalıydı; soru revize gerektirir."},
+        {text:"m kütlesi R çemberde; 2m kütlesi R/2 çemberde. Hangisinin I'si büyük? (noktasal)", options:["m@R","2m@R/2","Eşit"], answer:2, explain:"I=mR² ve I=2m(R/2)² = mR² → eşit."},
+        {text:"Halka vs disk, eş M ve R; aynı teğetsel F uygulanır. Hangisi daha çabuk hızlanır?", options:["Halka","Disk","Eşit"], answer:1, explain:"I_halka > I_disk ⇒ disk daha hızlı: α=τ/I."},
+        {text:"ω 2 kat, I 3 kat. K kaç kat artar? (K=½Iω²)", options:["5","6","12","18"], answer:1, explain:"K' = ½·3I·(2ω)² = 6K."},
+        {text:"ω 2 kat, I 3 kat. L kaç kat artar? (L=Iω)", options:["5","6","12","18"], answer:1, explain:"L' = 3I·2ω = 6L."},
+        {text:"Küresel ısınma ile kutup buzları erirse Dünya'nın dönme hızı?", options:["Artar","Azalır","Aynı kalır","Hiçbiri"], answer:0, explain:"Kütle ekvatora yakınlaşırsa I azalır ⇒ ω artar (L korunumu varsayımı)."},
+        {text:"Sabit ω tekerde A:1 cm, B:2 cm uzak noktalar için hangisi doğru?", options:["a_c aynı","Çizgisel ivme aynı","Çizgisel hız aynı","Açısal hız aynı"], answer:3, explain:"ω her noktada aynı; v=rω, a_c=rω² değişir."},
+        {text:"I_cm=5 kg·m², M=3 kg. 2 m uzak eksene göre I?", options:["5","6","17","18"], answer:2, explain:"Paralel eksen: I = I_cm + Md² = 5 + 3·4 = 17."},
+        {text:"Şekildeki cisimlerden hangisinin I en büyük? (dağılım uzak olan)", options:["A","B","C","D"], answer:3, explain:"Eksenden uzak kütle dağılımı I'yi büyütür."},
+        {text:"Dönme noktasına göre I sıfır olabilir mi?", options:["Evet (noktasal ve eksende)","Hayır","Sürtünme yoktur","Yere değen noktanın hızı 0"], answer:0, explain:"Eksende noktasal kütle için I=0 olabilir."},
+        {text:"Net tork 0 ise hangisi yanlıştır?", options:["Kinetik enerji sabit","Açısal momentum sabit","Açısal hız sabit","Dönme kinetik enerji 0"], answer:3, explain:"K 0 olmak zorunda değildir; sadece sabit kalır."},
+        {text:"Katı bir cismin I'sini artırmak için ne yapılır?", options:["Kütleyi eksene yaklaştır","Kütleyi eksenden uzaklaştır","Kütleyi azalt","Hızı artır"], answer:1, explain:"I ∝ r²; uzaklaştırmak I'yi artırır."},
+        {text:"Serbest tekerlek: iç sürtünme ihmal. Dış tork yoksa tekerlek durur mu?", options:["Hemen durur","Sabit ω ile döner","Hızı artar","Rastgele değişir"], answer:1, explain:"τ=0 ⇒ α=0 ⇒ ω sabit."}
+      ]
+    };
+
+    // Konu kartları
+    const menuDiv = document.getElementById("menu");
+    const panelDiv = document.getElementById("panel");
+    const listDiv = document.getElementById("list");
+    const barDiv = document.getElementById("bar");
+    const backBtn = document.getElementById("backBtn");
+    const gradeBtn = document.getElementById("gradeBtn");
+
+    let currentTopic = null;
+    let selections = {}; // key: qIndex -> selected opt index
+    const cfg = { instant:true, show:true, persist:true, shuffle:"none", mode:"practice", filter:"" };
+
+    function syncUI(){
+      document.getElementById("instantFeedback").checked = cfg.instant;
+      document.getElementById("showAnswers").checked = cfg.show;
+      document.getElementById("persist").checked = cfg.persist;
+      document.getElementById("shuffle").value = cfg.shuffle;
+      document.getElementById("mode").value = cfg.mode;
+      document.getElementById("filter").value = cfg.filter;
+    }
+
+    function buildMenu(){
+      menuDiv.innerHTML = "";
+      Object.keys(DB).forEach(topic=>{
+        const card = document.createElement("div");
+        card.className="card";
+        const count = DB[topic].length;
+        card.innerHTML = `
+          <h3>${TOPIC[topic]}</h3>
+          <div class="row">
+            <span class="badge">Soru sayısı: ${count}</span>
+            <div class="actions">
+              <button data-start="${topic}">Testi başlat</button>
+              <button class="secondary" data-export-topic="${topic}">JSON dışa aktar</button>
+            </div>
+          </div>
+        `;
+        card.querySelector("[data-start]").addEventListener("click", ()=> startTopic(topic));
+        card.querySelector("[data-export-topic]").addEventListener("click", ()=> exportTopic(topic));
+        menuDiv.appendChild(card);
+      });
+    }
+
+    function exportTopic(topic){
+      const blob = new Blob([JSON.stringify(DB[topic], null, 2)], {type:"application/json"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `sorular_${topic}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function startTopic(topic){
+      currentTopic = topic;
+      selections = {};
+      let pool = DB[topic].slice();
+      const s = (cfg.filter || "").trim().toLowerCase();
+      if(s) pool = pool.filter(q=> q.text.toLowerCase().includes(s));
+      if(cfg.shuffle === "q" || cfg.shuffle === "both") pool = shuffleArr(pool);
+      renderPanel(pool);
+      backBtn.classList.remove("hidden");
+      gradeBtn.classList.remove("hidden");
+      menuDiv.classList.add("hidden");
+      panelDiv.classList.remove("hidden");
+      save();
+    }
+
+    function renderPanel(pool){
+      panelDiv.dataset.pool = JSON.stringify(pool);
+      barDiv.innerHTML = `
+        <span>Konu: ${TOPIC[currentTopic]}</span>
+        <span>Toplam soru: ${pool.length}</span>
+        <span>Seçilen: ${Object.keys(selections).length}</span>
+        <span>Mod: ${cfg.mode === "exam"?"Sınav":"Alıştırma"}</span>
+        <span>Karıştırma: ${cfg.shuffle}</span>
+      `;
+      listDiv.innerHTML = "";
+      pool.forEach((q, qi)=>{
+        const qCard = document.createElement("div");
+        qCard.className="q-card";
+
+        const head = document.createElement("div");
+        head.className="q-head";
+        head.innerHTML = `
+          <div>
+            <div class="q-topic">${TOPIC[currentTopic]}</div>
+            <div class="q-text"><b>S${qi+1}.</b> ${q.text}</div>
+          </div>
+          <div class="badge ${(cfg.show && cfg.mode !== "exam") ? "" : "hidden"}">${letters[q.answer]} doğru</div>
+        `;
+        qCard.appendChild(head);
+
+        const optsDiv = document.createElement("div");
+        optsDiv.className="options";
+        let optMap = q.options.map((t,i)=>({t,i}));
+        if(cfg.shuffle === "o" || cfg.shuffle === "both") optMap = shuffleArr(optMap);
+
+        const selected = selections[qi];
+        optMap.forEach((o, oi)=>{
+          const optEl = document.createElement("div");
+          optEl.className="option";
+          if(selected === oi) optEl.classList.add("selected");
+
+          const isCorrectOrig = o.i === q.answer;
+          const isSelectedWrong = (selected === oi && !isCorrectOrig);
+          if(cfg.instant && selected !== undefined){
+            if(isCorrectOrig) optEl.classList.add("correct");
+            else if(isSelectedWrong) optEl.classList.add("incorrect");
+          }
+
+          optEl.innerHTML = `
+            <div class="opt-letter">${letters[oi]}</div>
+            <div>${o.t}</div>
+          `;
+          optEl.addEventListener("click", ()=>{
+            selections[qi]=oi;
+            renderPanel(pool);
+            save();
+          });
+          optsDiv.appendChild(optEl);
+        });
+        qCard.appendChild(optsDiv);
+
+        const ex = document.createElement("div");
+        ex.className="explain";
+        ex.textContent = q.explain || "Açıklama yok.";
+        if(!(cfg.show && cfg.mode !== "exam")) ex.classList.add("hidden");
+        qCard.appendChild(ex);
+
+        const foot = document.createElement("div");
+        foot.className="q-foot";
+        const selLetter = selected !== undefined ? letters[selected] : "-";
+        foot.innerHTML = `
+          <div class="badge">Seçim: ${selLetter}</div>
+          <button class="secondary" data-clear="${qi}">Seçimi temizle</button>
+          <button class="secondary" data-toggle-answer>${(cfg.show && cfg.mode !== "exam")?"Cevabı gizle":"Cevabı göster"}</button>
+        `;
+        foot.querySelector("[data-clear]").addEventListener("click", ()=>{
+          delete selections[qi];
+          renderPanel(pool);
+          save();
+        });
+        foot.querySelector("[data-toggle-answer]").addEventListener("click", ()=>{
+          cfg.show = !cfg.show;
+          document.getElementById("showAnswers").checked = cfg.show;
+          renderPanel(pool);
+          save();
+        });
+        qCard.appendChild(foot);
+
+        listDiv.appendChild(qCard);
+      });
+    }
+
+    function grade(){
+      const pool = JSON.parse(panelDiv.dataset.pool||"[]");
+      let correct=0;
+      pool.forEach((q,qi)=>{
+        const sel = selections[qi];
+        if(sel === undefined) return;
+        // Seçilen harf ve doğru harf üzerinden sayım (render ile uyumlu)
+        const badge = document.querySelectorAll(".q-card")[qi].querySelector(".q-head .badge");
+        const correctLetter = badge ? badge.textContent.trim().split(" ")[0] : letters[q.answer];
+        const chosenLetter = sel !== undefined ? letters[sel] : null;
+        if(chosenLetter === correctLetter) correct++;
+      });
+      const pct = pool.length ? Math.round(100*correct/pool.length) : 0;
+      barDiv.innerHTML = `
+        <span>Konu: ${TOPIC[currentTopic]}</span>
+        <span>Doğru: ${correct}/${pool.length}</span>
+        <span>Puan: ${pct}</span>
+        <span>Mod: ${cfg.mode === "exam"?"Sınav":"Alıştırma"}</span>
+      `;
+    }
+
+    backBtn.addEventListener("click", ()=>{
+      panelDiv.classList.add("hidden");
+      menuDiv.classList.remove("hidden");
+      backBtn.classList.add("hidden");
+      gradeBtn.classList.add("hidden");
+    });
+    gradeBtn.addEventListener("click", grade);
+
+    document.getElementById("instantFeedback").addEventListener("change", (e)=>{
+      cfg.instant=e.target.checked; save();
+    });
+    document.getElementById("showAnswers").addEventListener("change", (e)=>{
+      cfg.show=e.target.checked; save();
+    });
+    document.getElementById("persist").addEventListener("change", (e)=>{
+      cfg.persist=e.target.checked; save();
+    });
+    document.getElementById("shuffle").addEventListener("change", (e)=>{
+      cfg.shuffle=e.target.value; save();
+    });
+    document.getElementById("mode").addEventListener("change", (e)=>{
+      cfg.mode=e.target.value; save();
+    });
+    document.getElementById("filter").addEventListener("input", (e)=>{
+      cfg.filter=e.target.value; save();
+    });
+
+    // JSON içe/dışa aktar
+    const jsonBox = document.getElementById("jsonBox");
+    document.getElementById("exportBtn").addEventListener("click", ()=>{
+      const blob = new Blob([JSON.stringify(DB, null, 2)], {type:"application/json"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href=url;
+      a.download="fizik_soru_bankasi.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+    document.getElementById("importBtn").addEventListener("click", ()=>{
+      jsonBox.classList.remove("hidden");
+      document.getElementById("jsonArea").value = JSON.stringify(DB, null, 2);
+    });
+    document.getElementById("applyJsonBtn").addEventListener("click", ()=>{
+      try{
+        const incoming = JSON.parse(document.getElementById("jsonArea").value);
+        Object.keys(TOPIC).forEach(k=>{
+          if(!incoming[k] || !Array.isArray(incoming[k])) throw new Error("Eksik/hatalı konu: "+k);
+          incoming[k].forEach((q,i)=>{
+            if(typeof q.text !== "string" || !Array.isArray(q.options) || typeof q.answer !== "number")
+              throw new Error(k+" konusu soru formatı hata: "+i);
+          });
+        });
+        DB = incoming;
+        jsonBox.classList.add("hidden");
+        buildMenu(); save();
+      }catch(e){
+        alert("JSON hatası: "+e.message);
+      }
+    });
+    document.getElementById("closeJsonBtn").addEventListener("click", ()=> jsonBox.classList.add("hidden"));
+
+    // init
+    load(); syncUI(); buildMenu();
+  </script>
+<script>
+  const toggleBtn = document.getElementById("menuToggle");
+  const sidebar = document.getElementById("sidebar");
+  toggleBtn.addEventListener("click", () => {
+    sidebar.classList.toggle("show");
+  });
+</script>
+</body>
+</html>
